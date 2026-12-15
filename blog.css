@@ -301,3 +301,9 @@ main.hak .hak-giris{max-width:720px;margin:0 0 40px;font-size:19px;line-height:1
 #dftost{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--cream);padding:9px 16px;font-size:15px;z-index:80;opacity:0;transition:.25s;pointer-events:none}#dftost.ac{opacity:1;transform:translate(-50%,0)}
 @media (max-width:700px){#dfb{width:52px;height:52px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}#dfp{top:auto;left:0;width:100vw;height:86vh;border-left:0;border-top:3px solid var(--ink);transform:translateY(105%)}#dfp .dfh{padding-top:22px}#dfp .tut{display:block}footer.alt{padding-bottom:80px}}
 @media print{#dfb,#dfp,#dfort,#dftost,.dfe,.dfyer{display:none!important}}
+
+/* Liste kartında küçük görsel ve özet */
+.yazi.gorselli{grid-template-columns:110px minmax(0,1fr) 168px}
+.yazi .kucuk{width:168px;height:126px;object-fit:cover;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin-top:8px;background:#e8dcc4}
+.yazi p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:760px){.yazi.gorselli{grid-template-columns:minmax(0,1fr) 96px;column-gap:14px}.yazi.gorselli time{grid-column:1/-1}.yazi .kucuk{width:96px;height:96px;box-shadow:3px 3px 0 var(--ink);margin-top:4px}.yazi p{font-size:15.5px;-webkit-line-clamp:3}}
