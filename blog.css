@@ -242,3 +242,12 @@ main.hak .hak-giris{max-width:720px;margin:0 0 40px;font-size:19px;line-height:1
 .ah .yzr-ad{font-size:clamp(30px,5vw,52px);line-height:1}
 .ah .yzr-un{font-size:20px;font-weight:700;margin-top:8px}
 @media(max-width:760px){.ah .yzr{gap:16px}.ah .yzr img{width:92px;height:92px;box-shadow:0 0 0 4px var(--ink)}.ah .yzr-ad{font-size:24px}.ah .yzr-un{font-size:16px}}
+
+/* Arşivde: yazıda geçen kişi ve yerler, arşivin dizinlerine bağlı */
+.arsivde p{font-size:15.5px;color:#3b3226;margin:0 0 12px}
+.cipler{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.cipler>span{font:400 13px "Alfa Slab One",Rockwell,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soluk);margin-right:4px}
+.cip{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 10px;border:1.5px solid var(--ink);background:var(--cream);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;line-height:1.2}
+.cip small{font-weight:400;color:var(--soluk);font-size:13px}
+.cip:hover{background:var(--ink);color:var(--cream)}.cip:hover small{color:#d9ccb0}
+@media print{.arsivde{display:none}}
