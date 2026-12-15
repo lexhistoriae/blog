@@ -71,7 +71,7 @@ function kur(){
   kurulu=true;
   document.body.insertAdjacentHTML("beforeend",`<button id="dfb" class="bos" aria-label="Defterim"><span class="ic"></span></button><div id="dfort"></div>
 <aside id="dfp" aria-label="Defterim" aria-hidden="true"><div class="dfh"><span class="tut"></span><span class="ic"></span><h2>DEFTERİM</h2><button id="dfx" aria-label="Kapat">×</button></div><div class="dfg" id="dfg"></div>
-<div class="dfa"><a class="k" href="${esc(KOK)}/#defterim">Defterin tamamı arşivde ↗</a><p>Defteriniz arşivdekiyle ortaktır; yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez.</p></div></aside><div id="dftost"></div>`);
+<div class="dfa"><a class="k" href="${esc(KOK)}/#defterim">Defterin tamamı arşivde<i class="ix" aria-hidden="true"></i></a><p>Defteriniz arşivdekiyle ortaktır; yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez.</p></div></aside><div id="dftost"></div>`);
   $$(".dfyer").forEach(b=>b.hidden=false);
   $$(".kaynakca li").forEach(li=>{ const x=satirMetni(li); if(!x) return; li.dataset.dfe=anahtar(x); li.insertAdjacentHTML("beforeend",` <button class="dfe" data-dfe="${li.dataset.dfe}" aria-label="Kaynakçama ekle" title="Kaynakçama ekle"></button>`); });
 }
