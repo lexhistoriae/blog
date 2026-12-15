@@ -312,3 +312,30 @@ main.hak .hak-giris{max-width:720px;margin:0 0 40px;font-size:19px;line-height:1
 i.ip,i.ix{display:inline-block;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 .6 9.4 5 1.5 9.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 .6 9.4 5 1.5 9.4z'/%3E%3C/svg%3E") center/contain no-repeat}
 i.ip{width:.68em;height:.68em;margin-right:.32em;vertical-align:-.03em}
 i.ix{width:.8em;height:.8em;margin-left:.28em;vertical-align:-.06em;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M5 2.2H2.2v7.6h7.6V7M7.2 1.4h3.4v3.4M10.6 1.4 5.6 6.4' stroke='%23000' stroke-width='1.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M5 2.2H2.2v7.6h7.6V7M7.2 1.4h3.4v3.4M10.6 1.4 5.6 6.4' stroke='%23000' stroke-width='1.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E")}
+
+/* Okur yorumları */
+.yorumlar{margin:46px 0 10px;padding-top:4px}
+.yorumlar .ysay{font:italic 15px "Old Standard TT",serif;color:var(--soluk);letter-spacing:0;text-transform:none;margin-left:6px}
+.ylist{margin:4px 0 22px}
+.ybos{margin:6px 0 0;color:var(--soluk);font-style:italic}
+.yo{padding:14px 0;border-bottom:1px solid var(--cizgi)}
+.yo .yb{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.yo .yb b{font:400 16px/1.2 "Alfa Slab One",Rockwell,serif}
+.yo .yb time{font-size:14px;color:var(--soluk);font-style:italic}
+.yo p{margin:0;font-size:17px;line-height:1.55;white-space:pre-wrap}
+.yo.ycev{margin-left:28px;padding-left:16px;border-left:4px solid var(--red);border-bottom:0}
+.yo .yaz{font:400 11px/1 "Alfa Slab One",Rockwell,serif;letter-spacing:.08em;background:var(--ink);color:var(--kagit,#f4e6c8);padding:4px 7px 3px}
+.yform{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:18px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#fffaf0}
+.yform label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:15px}
+.yform label small{font-weight:400;font-style:italic;color:var(--soluk)}
+.yform input,.yform textarea{font:17px/1.45 "Old Standard TT",serif;color:var(--ink);background:#fff;border:2px solid var(--ink);padding:9px 10px;border-radius:0}
+.yform textarea{min-height:130px;resize:vertical}
+.yform .tam{grid-column:1/-1}
+.yform .bal{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.yalt{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.yalt button{font:400 16px/1 "Alfa Slab One",Rockwell,serif;background:var(--red);color:#fff;border:2px solid var(--ink);padding:12px 22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.yalt p{margin:0;flex:1;min-width:220px;font-size:14px;font-style:italic;color:var(--soluk)}
+.yok{padding:18px;border:2px solid var(--ink);background:#fffaf0;font-size:17px}
+.yok b{font:400 19px "Alfa Slab One",Rockwell,serif;display:block;margin-bottom:4px}
+@media(max-width:760px){.yform{grid-template-columns:1fr;padding:14px}.yo.ycev{margin-left:12px}}
+@media print{.yform{display:none}}

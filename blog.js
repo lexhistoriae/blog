@@ -114,3 +114,22 @@ document.addEventListener("click",e=>{
 });
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#dfp.ac")) kapa(); });
 })();
+
+
+/* Okur yorumları: onaylananlar servisten okunur, yeni yorum onaya gider. Servis adresi yoksa (önizleme) hiçbir şey gönderilmez. */
+(()=>{
+const k=document.getElementById("yorumlar"); if(!k) return;
+const API=k.dataset.api, SLUG=k.dataset.yazi, liste=k.querySelector(".ylist"), say=k.querySelector(".ysay");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const tar=t=>{ const d=new Date(t); return isNaN(d)?"":`${d.getDate()} ${AY[d.getMonth()]} ${d.getFullYear()}`; };
+const ciz=L=>{ if(!L.length) return; say.textContent=`(${L.length})`;
+  liste.innerHTML=L.map(y=>`<div class="yo${y.yazar?" ycev":""}"><div class="yb"><b>${esc(y.ad)}</b>${y.yazar?'<span class="yaz">YAZAR</span>':""}<time>${tar(y.t)}</time></div><p>${esc(y.metin)}</p></div>`).join(""); };
+window.__yorumCiz=ciz;
+if(API) fetch(`${API}/yorum?yazi=${encodeURIComponent(SLUG)}`).then(r=>r.ok?r.json():[]).then(ciz).catch(()=>{});
+const f=k.querySelector(".yform");
+f.addEventListener("submit",async e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f)); if(v.web) return;
+  let ok=true;
+  if(API){ try{ const r=await fetch(`${API}/yorum`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({yazi:SLUG,ad:v.ad,eposta:v.eposta,metin:v.metin})}); ok=r.ok; }catch(x){ ok=false; } }
+  f.outerHTML=ok?'<div class="yok"><b>Teşekkürler.</b>Yorumunuz ulaştı; onaylandıktan sonra burada görünecek.</div>':'<div class="yok"><b>Gönderilemedi.</b>Lütfen biraz sonra yeniden deneyin.</div>'; });
+})();
